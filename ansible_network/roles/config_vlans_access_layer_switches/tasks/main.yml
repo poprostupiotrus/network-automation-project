@@ -1,0 +1,51 @@
+---
+- name: Utworzenie lub aktualizacja VLAN'ow
+  cisco.ios.ios_vlans:
+    state: merged
+    config:
+      - vlan_id: "{{ users_vlan_id }}"
+        name: USERS
+      - vlan_id: "{{ guest_vlan_id }}"
+        name: GUEST
+      - vlan_id: "{{ it_admin_vlan_id }}"
+        name: IT_ADMIN
+      - vlan_id: "{{ mgmt_vlan_id }}"
+        name: MGMT
+      - vlan_id: "{{ native_vlan_id }}"
+        name: NATIVE
+      - vlan_id: "{{ quarantine_vlan_id }}"
+        name: QUARANTINE
+
+- name: Konfiguracja trybu Trunk dla Uplinku
+  cisco.ios.ios_l2_interfaces:
+    state: merged
+    config:
+      - name: "{{ item }}"
+        mode: trunk
+        trunk:
+          encapsulation: dot1q
+          native_vlan: "{{ native_vlan_id }}"
+          allowed_vlans: "{{ mgmt_vlan_id }},{{ it_admin_vlan_id }},{{ users_vlan_id }},{{ guest_vlan_id }},{{ native_vlan_id }}"
+  loop: "{{ sw_ports_uplink_trunk }}"
+
+- name: Konfiguracja portow Access dla urzadzen koncowych (VLAN QUARANTINE)
+  cisco.ios.ios_l2_interfaces:
+    state: merged
+    config:
+      - name: "{{ item }}"
+        mode: access
+        access:
+          vlan: "{{ quarantine_vlan_id }}"
+  loop: "{{ sw_ports_end_devices }}"
+
+- name: Konfiguracja portów Trunk pod AP
+  cisco.ios.ios_l2_interfaces:
+    state: merged
+    config:
+      - name: "{{ item }}"
+        mode: trunk
+        trunk:
+          encapsulation: dot1q
+          native_vlan: "{{ native_vlan_id }}"
+          allowed_vlans: "{{ it_admin_vlan_id }},{{users_vlan_id}},{{ guest_vlan_id }},{{ native_vlan_id }}"
+  loop: "{{ sw_ports_ap_trunk }}"

@@ -1,0 +1,26 @@
+---
+# Katalog bazowy dla konfiguracji uslug uruchamianych w Dockerze
+docker_lab_root: /opt/lab
+
+# Pakiety Dockera (oficjalne repozytorium Docker Inc.)
+docker_packages:
+  - docker-ce
+  - docker-ce-cli
+  - containerd.io
+  - docker-buildx-plugin
+  - docker-compose-plugin
+
+# Architektura repozytorium apt
+docker_apt_arch: >-
+  {{ 'amd64' if ansible_architecture == 'x86_64'
+     else ('arm64' if ansible_architecture == 'aarch64'
+     else ('armhf' if ansible_architecture == 'armv7l'
+     else ansible_architecture)) }}
+
+# Uzytkownicy dodawani do grupy docker (wygodniejszy dostep bez sudo)
+docker_users:
+  - ansible
+
+# Limity logow demona Docker (sterownik json-file)
+docker_log_max_size: 10m
+docker_log_max_file: "3"

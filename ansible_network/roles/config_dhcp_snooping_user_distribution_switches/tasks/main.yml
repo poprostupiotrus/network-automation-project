@@ -1,0 +1,19 @@
+---
+- name: Wlaczenie DHCP Snooping globalnie
+  cisco.ios.ios_config:
+    lines:
+      - "ip dhcp snooping"
+      - "no ip dhcp snooping information option"
+
+- name: Wlaczenie DHCP Snooping na VLAN-ach 10,20,30
+  cisco.ios.ios_config:
+    lines:
+      - "ip dhcp snooping vlan {{ dhcp_snooping_vlans }}"
+
+- name: Ustawienie trunkow jako trusted
+  cisco.ios.ios_config:
+    parents: "interface {{ item }}"
+    lines:
+      - "ip dhcp snooping trust"
+  loop: "{{ dhcp_snooping_trusted_ports[inventory_hostname] }}"
+  when: inventory_hostname in dhcp_snooping_trusted_ports

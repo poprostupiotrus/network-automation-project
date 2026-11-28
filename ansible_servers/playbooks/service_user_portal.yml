@@ -1,0 +1,6 @@
+---
+- name: USER PORTAL (nginx) dla pracownikow
+  hosts: user_portal_servers
+  become: true
+  roles:
+    - role: docker_user_portal

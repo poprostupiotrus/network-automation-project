@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "nomatch": "",
+  "type": "string",
+  "table": [
+{% for ip, hostname in docker_syslog_host_map.items() %}
+    {"index": "{{ ip }}", "value": "{{ hostname }}"}{% if not loop.last %},{% endif %}
+{% endfor %}
+  ]
+}

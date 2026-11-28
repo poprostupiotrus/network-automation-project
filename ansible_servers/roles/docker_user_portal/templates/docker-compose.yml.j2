@@ -1,0 +1,15 @@
+---
+services:
+  user-portal:
+    image: "{{ docker_user_portal_image }}"
+    container_name: user-portal
+    restart: unless-stopped
+    ports:
+      - "{{ docker_user_portal_port }}:80"
+    volumes:
+      - "{{ docker_user_portal_dir }}/index.html:/usr/share/nginx/html/index.html:ro"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

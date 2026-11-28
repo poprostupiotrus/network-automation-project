@@ -1,0 +1,6 @@
+---
+- name: Serwer NTP (chrony)
+  hosts: ntp_servers
+  become: true
+  roles:
+    - role: chrony_ntp

@@ -1,0 +1,23 @@
+# Hosty Docker - generyczne maszyny z Ubuntu Server
+[docker_hosts]
+srv-01 ansible_host=192.168.20.2
+srv-02 ansible_host=192.168.20.3
+
+# Przypisanie uslug do hostow
+[dhcp_servers]
+srv-01
+
+[radius_servers]
+srv-02
+
+[dns_servers]
+srv-02
+
+[ntp_servers]
+srv-01
+
+[syslog_servers]
+srv-01
+
+[user_portal_servers]
+srv-02

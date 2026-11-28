@@ -1,0 +1,45 @@
+---
+# Obraz rsyslog collector z Docker Hub (pin do konkretnego wydania)
+docker_syslog_image: "rsyslog/rsyslog-collector:2026-10"
+
+# Katalogi na hoście (bind-mount do kontenera)
+docker_syslog_dir: /opt/lab/syslog
+docker_syslog_config_dir: "{{ docker_syslog_dir }}/config"
+docker_syslog_logs_dir: "{{ docker_syslog_dir }}/logs"
+
+# Sciezka logow wewnatrz kontenera (host mount: docker_syslog_logs_dir)
+docker_syslog_container_logs_dir: /var/log
+docker_syslog_log_subdir: network
+
+# Uprawnienia plikow logow
+docker_syslog_dir_mode: '0755'
+docker_syslog_file_mode: '0644'
+
+# Porty nasluchiwania (kontener dziala w network_mode: host)
+docker_syslog_udp_port: 514
+docker_syslog_tcp_port: 514
+
+# Zatrzymanie natywnego rsyslog, jesli jest obecny (zwolnienie portu 514)
+docker_syslog_stop_native: true
+
+# Hostname uzywany przez rsyslog dla wlasnych komunikatow
+docker_syslog_hostname: "{{ inventory_hostname }}"
+
+# Mapa IP zrodla syslog -> nazwa urzadzenia.
+# Dzieki temu pliki logow dostaja nazwe hosta rowniez wtedy, gdy Cisco
+# nie potrafi wstawic origin-id do wiadomosci.
+docker_syslog_host_map:
+  192.168.16.2: hq-sw-acc-srv-01
+  192.168.17.2: hq-sw-acc-01
+  192.168.17.3: hq-sw-acc-02
+  192.168.18.2: hq-sw-acc-03
+  192.168.18.3: hq-sw-acc-04
+  192.168.19.2: hq-sw-acc-05
+  192.168.19.3: hq-sw-acc-06
+  10.2.1.1: hq-dist-01
+  10.2.1.2: hq-dist-02
+  10.2.1.3: hq-dist-03
+  10.2.1.4: hq-dist-04
+  10.1.1.1: hq-core-01
+  10.1.1.2: hq-core-02
+  10.0.0.1: hq-edge-01

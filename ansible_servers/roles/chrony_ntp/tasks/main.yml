@@ -1,0 +1,29 @@
+---
+- name: Instalacja chrony
+  ansible.builtin.apt:
+    name: chrony
+    state: present
+    update_cache: true
+
+- name: Konfiguracja chrony
+  ansible.builtin.template:
+    src: chrony.conf.j2
+    dest: "{{ chrony_conf_file }}"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart chrony
+
+- name: Uruchomienie i wlaczenie chrony
+  ansible.builtin.systemd:
+    name: chrony
+    state: started
+    enabled: true
+    daemon_reload: true
+
+- name: Podsumowanie konfiguracji NTP
+  ansible.builtin.debug:
+    msg: >-
+      chrony: {{ chrony_pools | join(', ') }},
+      serwuje dla: {{ chrony_allow_networks | join(', ') }},
+      local stratum {{ chrony_local_stratum }}

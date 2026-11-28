@@ -1,0 +1,6 @@
+# Rekordy DNS dla domeny {{ dns_domain }}
+# Zarzadzane przez Ansible (rola docker_dns)
+#
+# Format: IP nazwa_domyslna [aliasy...]
+
+{% for record in dns_records %}{{ record.ip }} {{ record.name }}{% if record.aliases is defined %} {{ record.aliases | join(' ') }}{% endif %}{{ '\n' }}{% endfor %}

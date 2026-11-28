@@ -1,0 +1,13 @@
+---
+- name: Konfiguracja domeny i serwera DNS
+  cisco.ios.ios_config:
+    lines:
+      - "ip domain-name {{ dns_client_domain }}"
+      - "ip name-server {{ dns_client_server_ip }}"
+      - "ip domain-lookup"
+
+- name: Podsumowanie konfiguracji DNS
+  ansible.builtin.debug:
+    msg: >-
+      Cisco DNS: domena {{ dns_client_domain }},
+      serwer {{ dns_client_server_ip }}

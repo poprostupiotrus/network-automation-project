@@ -1,0 +1,8 @@
+---
+# Wymuszenie logowania na terminalu wszędzie tam, gdzie nie ma juz AAA
+# z konfiguracji RADIUS/802.1X (czyli poza access_layer_switches).
+- name: Wymuszenie logowania przy dostepie do terminala
+  hosts: all:!access_layer_switches
+  gather_facts: false
+  roles:
+    - role: config_terminal_login

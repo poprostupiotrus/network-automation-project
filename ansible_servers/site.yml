@@ -1,0 +1,9 @@
+---
+- import_playbook: playbooks/docker_hosts.yml
+- import_playbook: playbooks/service_radius.yml
+- import_playbook: playbooks/service_dns.yml
+- import_playbook: playbooks/server_dns_client.yml
+- import_playbook: playbooks/service_dhcp.yml
+- import_playbook: playbooks/service_ntp.yml
+- import_playbook: playbooks/service_syslog.yml
+- import_playbook: playbooks/service_user_portal.yml

@@ -1,0 +1,6 @@
+---
+- name: ACL dla USERS i GUEST na switchach dystrybucji
+  hosts: user_distribution_switches
+  gather_facts: false
+  roles:
+    - role: config_acl_user_distribution_switches

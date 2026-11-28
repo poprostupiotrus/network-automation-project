@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja serwera NTP
+  cisco.ios.ios_config:
+    lines:
+      - "ntp server {{ ntp_server }}"
+

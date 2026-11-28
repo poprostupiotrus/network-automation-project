@@ -1,0 +1,17 @@
+---
+services:
+  dhcp:
+    image: "{{ docker_dhcp_image }}"
+    container_name: kea-dhcp4
+    network_mode: host
+    restart: unless-stopped
+    command: ["-c", "/kea/config/dhcp4.json"]
+    volumes:
+      - "{{ docker_dhcp_config_dir }}:/kea/config:ro"
+      - "{{ docker_dhcp_leases_dir }}:/kea/leases"
+      - "{{ docker_dhcp_logs_dir }}:/kea/logs"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

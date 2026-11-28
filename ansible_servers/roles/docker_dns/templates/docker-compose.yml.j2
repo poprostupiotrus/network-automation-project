@@ -1,0 +1,18 @@
+---
+services:
+  dns:
+    image: "{{ docker_dns_image }}"
+    container_name: coredns
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - "-conf"
+      - "/etc/coredns/Corefile"
+    volumes:
+      - "{{ docker_dns_config_dir }}/Corefile:/etc/coredns/Corefile:ro"
+      - "{{ docker_dns_config_dir }}/company.local.hosts:/etc/coredns/company.local.hosts:ro"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,44 @@
+---
+- name: ACL dla VLAN USERS ({{ acl_users_name }})
+  cisco.ios.ios_config:
+    parents: "ip access-list extended {{ acl_users_name }}"
+    before: "no ip access-list extended {{ acl_users_name }}"
+    match: exact
+    lines: "{{ acl_users_aces }}"
+
+- name: ACL dla VLAN GUEST ({{ acl_guest_name }})
+  cisco.ios.ios_config:
+    parents: "ip access-list extended {{ acl_guest_name }}"
+    before: "no ip access-list extended {{ acl_guest_name }}"
+    match: exact
+    lines: "{{ acl_guest_aces }}"
+
+- name: Przypisanie ACL_USERS_IN do SVI Vlan{{ acl_users_vlan }}
+  cisco.ios.ios_config:
+    parents: "interface Vlan{{ acl_users_vlan }}"
+    lines:
+      - "ip access-group {{ acl_users_name }} in"
+
+- name: Przypisanie ACL_GUEST_IN do SVI Vlan{{ acl_guest_vlan }}
+  cisco.ios.ios_config:
+    parents: "interface Vlan{{ acl_guest_vlan }}"
+    lines:
+      - "ip access-group {{ acl_guest_name }} in"
+
+- name: Weryfikacja ACL na dystrybucji
+  cisco.ios.ios_command:
+    commands:
+      - "show ip access-lists {{ acl_users_name }}"
+      - "show ip access-lists {{ acl_guest_name }}"
+      - "show ip interface Vlan{{ acl_users_vlan }} | include access group"
+      - "show ip interface Vlan{{ acl_guest_vlan }} | include access group"
+  register: acl_verify
+  changed_when: false
+
+- name: Podsumowanie konfiguracji ACL
+  ansible.builtin.debug:
+    msg: >-
+      {{ inventory_hostname }}:
+      {{ acl_users_name }} na Vlan{{ acl_users_vlan }},
+      {{ acl_guest_name }} na Vlan{{ acl_guest_vlan }},
+      portal {{ acl_dns_server_ip }}:{{ acl_portal_port }}

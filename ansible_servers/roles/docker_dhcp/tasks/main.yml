@@ -1,0 +1,45 @@
+---
+- name: Katalogi konfiguracji i danych Kea
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  loop:
+    - "{{ docker_dhcp_config_dir }}"
+    - "{{ docker_dhcp_leases_dir }}"
+    - "{{ docker_dhcp_logs_dir }}"
+
+- name: Konfiguracja Kea DHCP
+  ansible.builtin.template:
+    src: dhcp4.json.j2
+    dest: "{{ docker_dhcp_config_dir }}/dhcp4.json"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka DHCP
+
+- name: Plik docker-compose dla DHCP
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ docker_dhcp_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka DHCP
+
+- name: Uruchomienie kontenera Kea DHCP
+  community.docker.docker_compose_v2:
+    project_src: "{{ docker_dhcp_dir }}"
+    files:
+      - docker-compose.yml
+    state: present
+    pull: missing
+    recreate: auto
+
+- name: Podsumowanie konfiguracji DHCP
+  ansible.builtin.debug:
+    msg: >-
+      Kea DHCP ({{ docker_dhcp_image }}) na interfejsie {{ dhcp_interface }},
+      podsieci: {{ dhcp_subnets | length }}, katalog: {{ docker_dhcp_dir }}

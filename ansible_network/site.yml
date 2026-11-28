@@ -1,0 +1,22 @@
+---
+- import_playbook: playbooks/cisco_motd.yml
+- import_playbook: playbooks/cisco_vlans_access_layer_switches.yml
+- import_playbook: playbooks/cisco_vlans_server_access_layer_switches.yml
+- import_playbook: playbooks/cisco_vlans_user_distribution_switches.yml
+- import_playbook: playbooks/cisco_vlans_server_distribution_switches.yml
+- import_playbook: playbooks/cisco_svi_user_distribution_switches.yml
+- import_playbook: playbooks/cisco_svi_server_distribution_switches.yml
+- import_playbook: playbooks/cisco_enable_ospf_on_svi_distribution_switches.yml
+- import_playbook: playbooks/cisco_dhcp_relay_user_distribution_switches.yml
+- import_playbook: playbooks/cisco_dhcp_snooping_access_layer_switches.yml
+- import_playbook: playbooks/cisco_dhcp_relay_trust_all.yml
+- import_playbook: playbooks/cisco_root_bridge_distribution_switches.yml
+- import_playbook: playbooks/cisco_root_guard_distribution_switches.yml
+- import_playbook: playbooks/cisco_port_security_bpduguard_access_layer_switches.yml
+- import_playbook: playbooks/cisco_radius_client_access_layer_switches.yml
+- import_playbook: playbooks/cisco_ntp.yml
+- import_playbook: playbooks/cisco_dns_client.yml
+- import_playbook: playbooks/cisco_syslog_client.yml
+- import_playbook: playbooks/cisco_terminal_login.yml
+- import_playbook: playbooks/cisco_acl_user_distribution_switches.yml
+- import_playbook: playbooks/cisco_save_config.yml

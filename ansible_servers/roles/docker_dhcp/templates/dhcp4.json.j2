@@ -1,0 +1,45 @@
+{
+  "Dhcp4": {
+    "interfaces-config": {
+      "interfaces": [ "{{ dhcp_interface }}" ],
+      "dhcp-socket-type": "udp"
+    },
+    "lease-database": {
+      "type": "memfile",
+      "persist": true,
+      "name": "/kea/leases/kea-leases4.csv",
+      "lfc-interval": 3600
+    },
+    "valid-lifetime": {{ dhcp_default_lease_time }},
+    "max-valid-lifetime": {{ dhcp_max_lease_time }},
+    "authoritative": true,
+    "loggers": [
+      {
+        "name": "kea-dhcp4",
+        "output_options": [
+          {
+            "output": "stdout",
+            "pattern": "{% raw %}%D{%Y-%m-%d %H:%M:%S.%q} %-5p [%c/%i.%t] %m\n{% endraw %}"
+          }
+        ],
+        "severity": "INFO"
+      }
+    ],
+    "subnet4": [
+{% for s in dhcp_subnets %}
+      {
+        "id": {{ loop.index }},
+        "subnet": "{{ s.subnet }}/{{ s.prefix }}",
+        "pools": [
+          { "pool": "{{ s.range_start }} - {{ s.range_end }}" }
+        ],
+        "option-data": [
+          { "name": "routers", "data": "{{ s.routers }}" },
+          { "name": "domain-name", "data": "{{ dhcp_domain_name }}" },
+          { "name": "domain-name-servers", "data": "{{ dhcp_dns_servers | join(', ') }}" }
+        ]
+      }{% if not loop.last %},{% endif %}
+{% endfor %}
+    ]
+  }
+}

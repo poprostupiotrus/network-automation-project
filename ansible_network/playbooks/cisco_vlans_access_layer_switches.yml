@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja sieci Cisco (VLANs, Access, Trunk)
+  hosts: access_layer_switches
+  gather_facts: false
+  roles:
+    - role: config_vlans_access_layer_switches

@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja Distribution Layer jako Root Bridge (PVST)
+  hosts: distribution_layer_switches
+  gather_facts: false
+  roles:
+    - role: config_root_bridge_distribution_switches

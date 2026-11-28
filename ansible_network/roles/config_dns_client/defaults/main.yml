@@ -1,0 +1,4 @@
+---
+# Domena i serwer DNS ustawiane na urzadzeniach Cisco
+dns_client_domain: company.local
+dns_client_server_ip: 192.168.20.3

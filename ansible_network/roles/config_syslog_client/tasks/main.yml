@@ -1,0 +1,22 @@
+---
+- name: Konfiguracja serwera syslog i poziomu logow
+  cisco.ios.ios_config:
+    lines:
+      - "logging on"
+      - "logging host {{ syslog_server_ip }}"
+      - "logging trap {{ syslog_trap_level }}"
+      - "logging origin-id {{ syslog_origin_id }}"
+
+- name: Opcjonalne zrodlo logow syslog
+  cisco.ios.ios_config:
+    lines:
+      - "logging source-interface {{ syslog_source_interface }}"
+  when: syslog_source_interface | length > 0
+
+- name: Podsumowanie konfiguracji syslog
+  ansible.builtin.debug:
+    msg: >-
+      Syslog: {{ syslog_server_ip }},
+      poziom {{ syslog_trap_level }},
+      origin-id {{ syslog_origin_id }},
+      zrodlo {{ syslog_source_interface if syslog_source_interface | length > 0 else 'automatyczne' }}

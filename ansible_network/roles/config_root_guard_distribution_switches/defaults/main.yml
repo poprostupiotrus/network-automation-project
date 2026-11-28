@@ -1,0 +1,13 @@
+---
+root_guard_ports:
+  hq-dist-01:
+    - Ethernet0/1
+  hq-dist-02:
+    - Ethernet0/1
+    - Ethernet0/2
+  hq-dist-03:
+    - Ethernet0/1
+    - Ethernet0/2
+  hq-dist-04:
+    - Ethernet0/1
+    - Ethernet0/2

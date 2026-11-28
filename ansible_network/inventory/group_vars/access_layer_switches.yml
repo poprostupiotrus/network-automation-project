@@ -1,0 +1,9 @@
+---
+# Po wlaczeniu AAA uzytkownik Ansible moze startowac na poziomie 1.
+# Podniesienie uprawnien przez enable pozwala dokonczyc konfiguracje.
+ansible_become: true
+ansible_become_method: enable
+
+# Domyslnie uzywamy hasla SSH. Jesli enable secret jest inny, dodaj
+# vault_enable_password do inventory/group_vars/all/vault.yml.
+ansible_become_password: "{{ vault_enable_password | default(vault_device_password) }}"

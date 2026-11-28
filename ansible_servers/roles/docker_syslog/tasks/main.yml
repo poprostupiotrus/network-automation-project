@@ -1,0 +1,75 @@
+---
+- name: Informacje o uslugach systemowych
+  ansible.builtin.service_facts:
+
+- name: Zatrzymanie natywnego rsyslog (zwolnienie portu 514)
+  ansible.builtin.systemd:
+    name: rsyslog
+    state: stopped
+    enabled: false
+  when:
+    - docker_syslog_stop_native | bool
+    - "'rsyslog.service' in ansible_facts.services"
+
+- name: Katalogi konfiguracji i logow SYSLOG
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  loop:
+    - "{{ docker_syslog_config_dir }}"
+    - "{{ docker_syslog_logs_dir }}/{{ docker_syslog_log_subdir }}"
+
+- name: Usuniecie starych probek konfiguracji per-host
+  ansible.builtin.file:
+    path: "{{ docker_syslog_config_dir }}/{{ item }}"
+    state: absent
+  loop:
+    - 05-remote-hosts.conf
+    - 90-remote-hosts.conf
+  notify: Restart stacka SYSLOG
+
+- name: Podmiana konfiguracji wyjscia plikowego (ruleset rs-main)
+  ansible.builtin.template:
+    src: remote-hosts.conf.j2
+    dest: "{{ docker_syslog_config_dir }}/80-file-output.conf"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka SYSLOG
+
+- name: Mapa IP syslog na nazwy urzadzen
+  ansible.builtin.template:
+    src: hostname_by_ip.json.j2
+    dest: "{{ docker_syslog_config_dir }}/hostname_by_ip.json"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka SYSLOG
+
+- name: Plik docker-compose dla SYSLOG
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ docker_syslog_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka SYSLOG
+
+- name: Uruchomienie kontenera SYSLOG
+  community.docker.docker_compose_v2:
+    project_src: "{{ docker_syslog_dir }}"
+    files:
+      - docker-compose.yml
+    state: present
+    pull: missing
+    recreate: auto
+
+- name: Podsumowanie konfiguracji SYSLOG
+  ansible.builtin.debug:
+    msg: >-
+      Syslog ({{ docker_syslog_image }}) nasluchuje na UDP/TCP {{ docker_syslog_udp_port }},
+      logi per host w {{ docker_syslog_logs_dir }}/{{ docker_syslog_log_subdir }}/,
+      dodatkowy plik zbiorczy: {{ docker_syslog_logs_dir }}/all.log

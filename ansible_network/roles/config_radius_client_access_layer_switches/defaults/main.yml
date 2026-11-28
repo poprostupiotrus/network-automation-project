@@ -1,0 +1,10 @@
+---
+# Adres serwera RADIUS (kontener FreeRADIUS na srv-02)
+radius_server_ip: 192.168.20.3
+
+# Interfejs zrodlowy pakietow RADIUS (SVI zarzadzania)
+radius_source_interface: Vlan99
+
+# Porty serwera RADIUS
+radius_auth_port: 1812
+radius_acct_port: 1813

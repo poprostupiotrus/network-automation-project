@@ -1,0 +1,12 @@
+---
+- name: Ustawienie trybu STP na pvst
+  cisco.ios.ios_config:
+    lines:
+      - "spanning-tree mode {{ stp_mode }}"
+
+- name: Konfiguracja jako root bridge dla wybranych VLAN
+  cisco.ios.ios_config:
+    lines:
+      - "spanning-tree vlan {{ item }} root primary"
+  loop: "{{ root_vlans_by_host[inventory_hostname] }}"
+  when: inventory_hostname in root_vlans_by_host

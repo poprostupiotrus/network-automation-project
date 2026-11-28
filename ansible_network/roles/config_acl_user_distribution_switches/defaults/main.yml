@@ -1,0 +1,37 @@
+---
+# Nazwy list ACL na switchach dystrybucji uzytkownikow
+acl_users_name: ACL_USERS_IN
+acl_guest_name: ACL_GUEST_IN
+
+# VLAN-y, do ktorych podpinamy liste
+acl_users_vlan: 10
+acl_guest_vlan: 20
+
+# Serwery uzywane w regulach
+acl_dns_server_ip: 192.168.20.3
+acl_portal_port: 80
+
+# Reguly dla VLAN USERS (Vlan10)
+acl_users_aces:
+  - "permit udp any any eq 67"
+  - "permit udp any host {{ acl_dns_server_ip }} eq 53"
+  - "permit tcp any host {{ acl_dns_server_ip }} eq 53"
+  - "permit tcp any host {{ acl_dns_server_ip }} eq {{ acl_portal_port }}"
+  - "deny udp any any eq 53"
+  - "deny tcp any any eq 53"
+  - "deny ip any 192.168.0.0 0.0.255.255"
+  - "deny ip any 10.0.0.0 0.255.255.255"
+  - "deny ip any 172.16.0.0 0.15.255.255"
+  - "permit ip any any"
+
+# Reguly dla VLAN GUEST (Vlan20) - bez dostepu do portalu
+acl_guest_aces:
+  - "permit udp any any eq 67"
+  - "permit udp any host {{ acl_dns_server_ip }} eq 53"
+  - "permit tcp any host {{ acl_dns_server_ip }} eq 53"
+  - "deny udp any any eq 53"
+  - "deny tcp any any eq 53"
+  - "deny ip any 192.168.0.0 0.0.255.255"
+  - "deny ip any 10.0.0.0 0.255.255.255"
+  - "deny ip any 172.16.0.0 0.15.255.255"
+  - "permit ip any any"

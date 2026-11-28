@@ -1,0 +1,6 @@
+---
+- name: SYSLOG (rsyslog collector) dla logow z urzadzen sieciowych
+  hosts: syslog_servers
+  become: true
+  roles:
+    - role: docker_syslog

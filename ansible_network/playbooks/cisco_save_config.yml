@@ -1,0 +1,6 @@
+---
+- name: Zapisywanie konfiguracji dla urzadzen CISCO
+  hosts: all
+  gather_facts: false
+  roles:
+    - role: save_config

@@ -1,0 +1,16 @@
+# Konfiguracja chrony
+# Zarzadzane przez Ansible
+
+{% for pool in chrony_pools %}
+pool {{ pool }} iburst
+{% endfor %}
+
+{% for network in chrony_allow_networks %}
+allow {{ network }}
+{% endfor %}
+
+local stratum {{ chrony_local_stratum }}
+
+driftfile /var/lib/chrony/chrony.drift
+makestep 1.0 3
+rtcsync

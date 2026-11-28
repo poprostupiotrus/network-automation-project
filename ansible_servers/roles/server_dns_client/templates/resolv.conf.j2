@@ -1,0 +1,6 @@
+# Zarzadzane przez Ansible (rola server_dns_client)
+domain {{ server_dns_domain }}
+search {{ server_dns_domain }}
+{% for nameserver in [server_dns_server_ip] + server_dns_fallback_ips %}
+nameserver {{ nameserver }}
+{% endfor %}

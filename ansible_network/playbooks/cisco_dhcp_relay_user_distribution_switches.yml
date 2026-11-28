@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja DHCP Relay (ip helper-address) na User Distribution Switches
+  hosts: user_distribution_switches
+  gather_facts: false
+  roles:
+    - role: config_dhcp_relay_user_distribution_switches

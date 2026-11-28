@@ -1,0 +1,12 @@
+---
+dhcp_snooping_vlans: "10,20,30"
+dhcp_snooping_trusted_ports:
+  hq-dist-02:
+    - Ethernet0/1
+    - Ethernet0/2
+  hq-dist-03:
+    - Ethernet0/1
+    - Ethernet0/2
+  hq-dist-04:
+    - Ethernet0/1
+    - Ethernet0/2

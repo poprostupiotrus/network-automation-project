@@ -1,0 +1,7 @@
+---
+prod_servers_vlan_id: 40
+mgmt_vlan_id: 99
+native_vlan_id: 999
+
+sw_trunk_ports:
+  - Ethernet0/1

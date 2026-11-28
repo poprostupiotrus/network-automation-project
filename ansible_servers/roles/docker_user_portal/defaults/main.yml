@@ -1,0 +1,12 @@
+---
+# Obraz nginx z Docker Hub (pin do konkretnej wersji stable)
+docker_user_portal_image: "nginx:1.30.8-alpine"
+
+# Katalog na hocie z plikami portalu
+docker_user_portal_dir: /opt/lab/user-portal
+
+# Port, na ktorym portal jest dostepny na srv-02
+docker_user_portal_port: 80
+
+# Nazwa DNS portalu (wpis dodany w roli docker_dns)
+docker_user_portal_fqdn: portal.company.local

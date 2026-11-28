@@ -1,0 +1,17 @@
+---
+services:
+  radius:
+    image: "{{ docker_radius_image }}"
+    container_name: freeradius
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - "{{ docker_radius_config_dir }}/clients.conf:/etc/raddb/clients.conf:ro"
+      - "{{ docker_radius_config_dir }}/authorize:/etc/raddb/mods-config/files/authorize:ro"
+      - "{{ docker_radius_config_dir }}/eap:/etc/raddb/mods-available/eap:ro"
+      - "{{ docker_radius_logs_dir }}:/opt/var/log/radius"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

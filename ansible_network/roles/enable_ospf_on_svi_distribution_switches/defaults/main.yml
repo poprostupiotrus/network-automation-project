@@ -1,0 +1,22 @@
+---
+ospf_process_id: 1
+ospf_area: 0
+ospf_svi_interfaces:
+  hq-dist-01:
+    - Vlan99
+    - Vlan40
+  hq-dist-02:
+    - Vlan99
+    - Vlan10
+    - Vlan20
+    - Vlan30
+  hq-dist-03:
+    - Vlan99
+    - Vlan10
+    - Vlan20
+    - Vlan30
+  hq-dist-04:
+    - Vlan99
+    - Vlan10
+    - Vlan20
+    - Vlan30

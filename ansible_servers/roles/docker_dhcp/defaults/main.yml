@@ -1,0 +1,82 @@
+---
+# Obraz Kea DHCP (IPv4) z Docker Hub
+docker_dhcp_image: "jonasal/kea-dhcp4:3.3.3-alpine"
+
+# Katalogi na hoście (bind-mount do kontenera)
+docker_dhcp_dir: /opt/lab/dhcp
+docker_dhcp_config_dir: "{{ docker_dhcp_dir }}/config"
+docker_dhcp_leases_dir: "{{ docker_dhcp_dir }}/leases"
+docker_dhcp_logs_dir: "{{ docker_dhcp_dir }}/logs"
+
+# Zatrzymanie natywnego isc-dhcp-server przed startem kontenera (port 67)
+docker_dhcp_stop_native: true
+
+# Interfejs nasluchujacy. Kontener dziala w network_mode: host, wiec musi to
+# byc nazwa interfejsu hosta (na tych VM-kach ens3 - tak jak w starej roli).
+# Jesli interfejs ma inna nazwe, nadpisz w host_vars/srv-01.yml.
+dhcp_interface: ens3
+
+dhcp_default_lease_time: 600
+dhcp_max_lease_time: 7200
+
+# Domena i serwer DNS rozdawane klientom DHCP
+dhcp_domain_name: company.local
+dhcp_dns_servers:
+  - 192.168.20.3
+
+# Pule adresow dla podsieci obslugiwanych przez DHCP relay na switchach.
+dhcp_subnets:
+  - subnet: 192.168.24.0
+    prefix: 24
+    netmask: 255.255.255.0
+    range_start: 192.168.24.10
+    range_end: 192.168.24.200
+    routers: 192.168.24.1
+  - subnet: 192.168.25.0
+    prefix: 24
+    netmask: 255.255.255.0
+    range_start: 192.168.25.10
+    range_end: 192.168.25.200
+    routers: 192.168.25.1
+  - subnet: 192.168.26.0
+    prefix: 24
+    netmask: 255.255.255.0
+    range_start: 192.168.26.10
+    range_end: 192.168.26.200
+    routers: 192.168.26.1
+  - subnet: 192.168.21.0
+    prefix: 24
+    netmask: 255.255.255.0
+    range_start: 192.168.21.10
+    range_end: 192.168.21.200
+    routers: 192.168.21.1
+  - subnet: 192.168.22.0
+    prefix: 24
+    netmask: 255.255.255.0
+    range_start: 192.168.22.10
+    range_end: 192.168.22.200
+    routers: 192.168.22.1
+  - subnet: 192.168.23.0
+    prefix: 24
+    netmask: 255.255.255.0
+    range_start: 192.168.23.10
+    range_end: 192.168.23.200
+    routers: 192.168.23.1
+  - subnet: 192.168.27.0
+    prefix: 24
+    netmask: 255.255.255.0
+    range_start: 192.168.27.10
+    range_end: 192.168.27.200
+    routers: 192.168.27.1
+  - subnet: 192.168.28.0
+    prefix: 24
+    netmask: 255.255.255.0
+    range_start: 192.168.28.10
+    range_end: 192.168.28.200
+    routers: 192.168.28.1
+  - subnet: 192.168.29.0
+    prefix: 24
+    netmask: 255.255.255.0
+    range_start: 192.168.29.10
+    range_end: 192.168.29.200
+    routers: 192.168.29.1

@@ -1,0 +1,9 @@
+---
+svi_interfaces:
+  hq-dist-01:
+    - name: Vlan99
+      ip: 192.168.16.1
+      mask: 24
+    - name: Vlan40
+      ip: 192.168.20.1
+      mask: 24

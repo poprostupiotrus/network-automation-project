@@ -1,0 +1,65 @@
+# Zarzadzane przez Ansible (rola docker_syslog)
+# Podmiana pliku /etc/rsyslog.d/80-file-output.conf z obrazu rsyslog-collector.
+# Dzieki temu ruleset "rs-main" (do ktorego podpiete sa wejscia UDP/TCP)
+# jest zdefiniowany w jednym miejscu i zawsze zawiera zapis per-host.
+# Pliki na hoscie: {{ docker_syslog_logs_dir }}/{{ docker_syslog_log_subdir }}/<NAZWA-URZADZENIA>.log
+
+# Mapa IP zrodla syslog -> nazwa urzadzenia
+lookup_table(name="hostname_by_ip" file="/etc/rsyslog.d/hostname_by_ip.json" reloadOnHUP="on")
+
+# template for "lightly-structured" logs (zgodny z obrazem)
+template(name="json_lines" type="list" option.jsonf="on") {
+    property(format="jsonf" outname="@timestamp"   name="timereported" dateFormat="rfc3339")
+    property(format="jsonf" outname="host"         name="$!origin_id")
+    property(format="jsonf" outname="app-name"     name="app-name")
+    property(format="jsonf" outname="severity"     name="syslogseverity" datatype="number")
+    property(format="jsonf" outname="facility"     name="syslogfacility" datatype="number")
+    property(format="jsonf" outname="msg"          name="msg")
+    constant(value="\n"     outname="END-OF-LINE")
+}
+
+# Osobny plik tekstowy dla kazdego nadawcy (nazwa urzadzenia, nie IP)
+template(name="RemoteHostTextFile" type="list") {
+    constant(value="{{ docker_syslog_container_logs_dir }}/{{ docker_syslog_log_subdir }}/")
+    property(name="$!origin_id" securepath="replace")
+    constant(value=".log")
+}
+
+ruleset(name="rs-main" queue.type="direct") {
+    # Nazwa pliku: najpierw mapa IP -> hostname, potem origin-id z wiadomosci,
+    # na koniec IP z naglowka syslog.
+    set $!origin_id = lookup("hostname_by_ip", $fromhost-ip);
+    if ($!origin_id == "") then {
+        set $!origin_id = re_extract($msg, "^[^:]*: [0-9]+: ([A-Za-z0-9._-]+):", 0, 1, "");
+    }
+    if ($!origin_id == "") then {
+        set $!origin_id = re_extract($msg, "^[^:]*: ([A-Za-z0-9._-]+):", 0, 1, "");
+    }
+    if ($!origin_id == "") then {
+        set $!origin_id = $hostname;
+    }
+
+    set $.container_noise_tag = lookup("container_noise", $rawmsg);
+    if (strlen($.container_noise_tag) > 0) then {
+        stop
+    }
+
+    # zbiorczy plik tekstowy (zgodnie z env WRITE_ALL_FILE)
+    action(config.enabled=`echo $WRITE_ALL_FILE` name="all_file"
+           type="omfile" file="/var/log/all.log")
+
+    # opcjonalny plik JSON (zgodnie z env WRITE_JSON_FILE)
+    action(config.enabled=`echo $WRITE_JSON_FILE` name="json_file"
+           type="omfile"
+           file="/var/log/all-json.log"
+           template="json_lines")
+
+    # pliki per urzadzenie
+    action(name="per_host_file"
+           type="omfile"
+           dynaFile="RemoteHostTextFile"
+           createDirs="on"
+           dirCreateMode="{{ docker_syslog_dir_mode }}"
+           fileCreateMode="{{ docker_syslog_file_mode }}"
+           asyncWriting="on")
+}

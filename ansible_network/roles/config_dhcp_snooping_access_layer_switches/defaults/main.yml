@@ -1,0 +1,15 @@
+---
+dhcp_snooping_vlans: "10,20,30"
+dhcp_snooping_trusted_ports:
+  hq-sw-acc-01:
+    - Ethernet0/0
+  hq-sw-acc-02:
+    - Ethernet0/0
+  hq-sw-acc-03:
+    - Ethernet0/0
+  hq-sw-acc-04:
+    - Ethernet0/0
+  hq-sw-acc-05:
+    - Ethernet0/0
+  hq-sw-acc-06:
+    - Ethernet0/0

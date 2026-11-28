@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja PortFast i BPDU Guard na Access Layer Switches
+  hosts: access_layer_switches:server_access_layer_switches
+  gather_facts: false
+  roles:
+    - role: config_port_security_bpduguard_access_layer_switches

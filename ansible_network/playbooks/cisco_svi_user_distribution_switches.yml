@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja sieci Cisco (SVI / Inter-VLAN) - User Distribution Switches
+  hosts: user_distribution_switches
+  gather_facts: false
+  roles:
+    - role: config_svi_user_distribution_switches

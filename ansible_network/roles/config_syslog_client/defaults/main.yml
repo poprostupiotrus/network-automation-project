@@ -1,0 +1,14 @@
+---
+# Serwer syslog (rsyslog collector na srv-01)
+syslog_server_ip: 192.168.20.2
+
+# Poziom wysylanych logow
+syslog_trap_level: informational
+
+# Opcjonalne zrodlo logow. Jesli puste, Cisco wybiera zrodlo na podstawie routingu.
+# Mozna nadpisac np. w group_vars/access_layer_switches.yml jako "Vlan99".
+syslog_source_interface: ""
+
+# Identyfikator nadawcy wpisywany na poczatku wiadomosci syslog wysylanych na remote host.
+# Dzieki temu w logach pojawia sie nazwa urzadzenia zamiast samego adresu IP.
+syslog_origin_id: hostname

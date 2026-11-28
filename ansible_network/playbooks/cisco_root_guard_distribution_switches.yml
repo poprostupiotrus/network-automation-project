@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja Root Guard na Distribution Layer Switches
+  hosts: distribution_layer_switches
+  gather_facts: false
+  roles:
+    - role: config_root_guard_distribution_switches

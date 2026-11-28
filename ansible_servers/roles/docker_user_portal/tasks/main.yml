@@ -1,0 +1,41 @@
+---
+- name: Katalog portalu uzytkownikow
+  ansible.builtin.file:
+    path: "{{ docker_user_portal_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Strona glowna portalu uzytkownikow
+  ansible.builtin.copy:
+    src: index.html
+    dest: "{{ docker_user_portal_dir }}/index.html"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka USER PORTAL
+
+- name: Plik docker-compose dla USER PORTAL
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ docker_user_portal_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka USER PORTAL
+
+- name: Uruchomienie kontenera USER PORTAL
+  community.docker.docker_compose_v2:
+    project_src: "{{ docker_user_portal_dir }}"
+    files:
+      - docker-compose.yml
+    state: present
+    pull: missing
+    recreate: auto
+
+- name: Podsumowanie konfiguracji USER PORTAL
+  ansible.builtin.debug:
+    msg: >-
+      Portal uzytkownikow ({{ docker_user_portal_image }})
+      dostepny pod http://{{ docker_user_portal_fqdn }}:{{ docker_user_portal_port }}

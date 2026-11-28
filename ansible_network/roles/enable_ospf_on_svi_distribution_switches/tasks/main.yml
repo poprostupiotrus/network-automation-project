@@ -1,0 +1,8 @@
+---
+- name: Aktywacja OSPF na interfejsach SVI
+  cisco.ios.ios_config:
+    parents: "interface {{ item }}"
+    lines:
+      - "ip ospf {{ ospf_process_id }} area {{ ospf_area }}"
+  loop: "{{ ospf_svi_interfaces[inventory_hostname] }}"
+  when: inventory_hostname in ospf_svi_interfaces

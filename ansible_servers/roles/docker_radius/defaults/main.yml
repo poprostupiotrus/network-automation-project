@@ -1,0 +1,32 @@
+---
+# Obraz FreeRADIUS z Docker Hub
+docker_radius_image: "freeradius/freeradius-server:3.2.10-alpine"
+
+# Katalogi na hoście (bind-mount do kontenera)
+docker_radius_dir: /opt/lab/radius
+docker_radius_config_dir: "{{ docker_radius_dir }}/config"
+docker_radius_logs_dir: "{{ docker_radius_dir }}/logs"
+
+# Zatrzymanie natywnego freeradius przed startem kontenera (porty 1812/1813)
+docker_radius_stop_native: true
+
+radius_clients:
+  - name: hq-sw-acc-01
+    ipaddr: 192.168.17.2
+  - name: hq-sw-acc-02
+    ipaddr: 192.168.17.3
+  - name: hq-sw-acc-03
+    ipaddr: 192.168.18.2
+  - name: hq-sw-acc-04
+    ipaddr: 192.168.18.3
+  - name: hq-sw-acc-05
+    ipaddr: 192.168.19.2
+  - name: hq-sw-acc-06
+    ipaddr: 192.168.19.3
+
+# Uzytkownicy
+radius_admin_username: admin
+radius_admin_vlan: 30
+
+radius_user_username: user
+radius_user_vlan: 10

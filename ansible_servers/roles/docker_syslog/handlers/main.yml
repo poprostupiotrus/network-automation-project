@@ -1,0 +1,7 @@
+---
+- name: Restart stacka SYSLOG
+  community.docker.docker_compose_v2:
+    project_src: "{{ docker_syslog_dir }}"
+    files:
+      - docker-compose.yml
+    state: restarted

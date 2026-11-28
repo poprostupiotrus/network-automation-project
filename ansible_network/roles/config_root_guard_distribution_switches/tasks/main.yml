@@ -1,0 +1,8 @@
+---
+- name: Konfiguracja Root Guard na trunkach do Access Layer
+  cisco.ios.ios_config:
+    parents: "interface {{ item }}"
+    lines:
+      - "spanning-tree guard root"
+  loop: "{{ root_guard_ports[inventory_hostname] }}"
+  when: inventory_hostname in root_guard_ports

@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja DNS client na urzadzeniach Cisco
+  hosts: all
+  gather_facts: false
+  roles:
+    - role: config_dns_client

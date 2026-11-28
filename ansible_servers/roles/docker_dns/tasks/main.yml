@@ -1,0 +1,63 @@
+---
+- name: Informacje o uslugach systemowych
+  ansible.builtin.service_facts:
+
+- name: Zatrzymanie natywnego dnsmasq (zwolnienie portu 53)
+  ansible.builtin.systemd:
+    name: dnsmasq
+    state: stopped
+    enabled: false
+  when:
+    - docker_dns_stop_native | bool
+    - "'dnsmasq.service' in ansible_facts.services"
+
+- name: Katalog konfiguracji DNS
+  ansible.builtin.file:
+    path: "{{ docker_dns_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Konfiguracja CoreDNS
+  ansible.builtin.template:
+    src: Corefile.j2
+    dest: "{{ docker_dns_config_dir }}/Corefile"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka DNS
+
+- name: Rekordy domeny {{ dns_domain }}
+  ansible.builtin.template:
+    src: company.local.hosts.j2
+    dest: "{{ docker_dns_config_dir }}/company.local.hosts"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka DNS
+
+- name: Plik docker-compose dla DNS
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ docker_dns_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka DNS
+
+- name: Uruchomienie kontenera CoreDNS
+  community.docker.docker_compose_v2:
+    project_src: "{{ docker_dns_dir }}"
+    files:
+      - docker-compose.yml
+    state: present
+    pull: missing
+    recreate: auto
+
+- name: Podsumowanie konfiguracji DNS
+  ansible.builtin.debug:
+    msg: >-
+      CoreDNS ({{ docker_dns_image }}) dla domeny {{ dns_domain }},
+      forwardery: {{ dns_forwarders | join(', ') }},
+      rekordy lokalne: {{ dns_records | length }}

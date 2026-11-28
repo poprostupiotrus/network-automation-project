@@ -1,0 +1,38 @@
+---
+- name: Upewnienie sie, ze VLAN kwarantanny istnieje
+  cisco.ios.ios_vlans:
+    state: merged
+    config:
+      - vlan_id: "{{ quarantine_vlan_id }}"
+        name: QUARANTINE
+
+- name: Wlaczenie 802.1X globalnie
+  cisco.ios.ios_config:
+    lines:
+      - "dot1x system-auth-control"
+
+- name: Konfiguracja 802.1X na portach urzadzen koncowych
+  cisco.ios.ios_config:
+    parents: "interface {{ item }}"
+    lines:
+      - "switchport mode access"
+      - "switchport access vlan {{ quarantine_vlan_id }}"
+      - "dot1x pae authenticator"
+      - "dot1x port-control auto"
+      - "authentication host-mode multi-auth"
+  loop: "{{ dot1x_ports }}"
+
+- name: Sprawdzenie, czy MAB jest skonfigurowany
+  cisco.ios.ios_command:
+    commands:
+      - "show running-config | include mac-auth-bypass"
+  register: dot1x_mab_config
+  changed_when: false
+
+- name: Usuniecie MAB z portow urzadzen koncowych
+  cisco.ios.ios_config:
+    parents: "interface {{ item }}"
+    lines:
+      - "no dot1x mac-auth-bypass"
+  loop: "{{ dot1x_ports }}"
+  when: dot1x_mab_config.stdout[0] | length > 0

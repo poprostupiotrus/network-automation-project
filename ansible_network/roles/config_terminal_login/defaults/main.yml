@@ -1,0 +1,4 @@
+---
+# Wymuszenie logowania na liniach terminalowych (bez zarzadzania kontami).
+# Konta uzytkownika musza istniec wczesniej - sa wymagane jako prerequisite.
+terminal_login_authentication: local

@@ -1,0 +1,6 @@
+---
+- name: Wdrozenie globalnej polityki bezpieczenstwa (MOTD)
+  hosts: all
+  gather_facts: false
+  roles:
+    - role: config_motd

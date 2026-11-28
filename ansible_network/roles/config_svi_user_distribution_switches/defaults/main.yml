@@ -1,0 +1,41 @@
+---
+svi_interfaces:
+  hq-dist-02:
+    - name: Vlan99
+      ip: 192.168.17.1
+      mask: 24
+    - name: Vlan10
+      ip: 192.168.21.1
+      mask: 24
+    - name: Vlan20
+      ip: 192.168.22.1
+      mask: 24
+    - name: Vlan30
+      ip: 192.168.23.1
+      mask: 24
+  hq-dist-03:
+    - name: Vlan99
+      ip: 192.168.18.1
+      mask: 24
+    - name: Vlan10
+      ip: 192.168.24.1
+      mask: 24
+    - name: Vlan20
+      ip: 192.168.25.1
+      mask: 24
+    - name: Vlan30
+      ip: 192.168.26.1
+      mask: 24
+  hq-dist-04:
+    - name: Vlan99
+      ip: 192.168.19.1
+      mask: 24
+    - name: Vlan10
+      ip: 192.168.27.1
+      mask: 24
+    - name: Vlan20
+      ip: 192.168.28.1
+      mask: 24
+    - name: Vlan30
+      ip: 192.168.29.1
+      mask: 24

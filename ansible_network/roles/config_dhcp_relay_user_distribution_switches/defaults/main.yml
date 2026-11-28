@@ -1,0 +1,15 @@
+---
+dhcp_relay_server: 192.168.20.2
+dhcp_relay_svi_interfaces:
+  hq-dist-02:
+    - Vlan10
+    - Vlan20
+    - Vlan30
+  hq-dist-03:
+    - Vlan10
+    - Vlan20
+    - Vlan30
+  hq-dist-04:
+    - Vlan10
+    - Vlan20
+    - Vlan30

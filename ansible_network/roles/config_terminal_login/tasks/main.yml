@@ -1,0 +1,23 @@
+---
+- name: Wlaczenie AAA i domyslnej listy logowania
+  cisco.ios.ios_config:
+    lines:
+      - "aaa new-model"
+      - "aaa authentication login default {{ terminal_login_authentication }}"
+      - "aaa authorization exec default {{ terminal_login_authentication }}"
+
+- name: Przypisanie listy logowania do linii terminalowych
+  cisco.ios.ios_config:
+    parents: "{{ item }}"
+    lines:
+      - "login authentication default"
+  loop:
+    - "line con 0"
+    - "line vty 0 4"
+
+- name: Podsumowanie wymuszenia logowania
+  ansible.builtin.debug:
+    msg: >-
+      Terminal login: aaa new-model,
+      aaa authentication login default {{ terminal_login_authentication }},
+      linie: con 0, vty 0 4

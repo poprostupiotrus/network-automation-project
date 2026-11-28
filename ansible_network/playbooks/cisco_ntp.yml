@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja serwera NTP na urzadzeniach Cisco
+  hosts: all
+  gather_facts: false
+  roles:
+    - role: config_ntp

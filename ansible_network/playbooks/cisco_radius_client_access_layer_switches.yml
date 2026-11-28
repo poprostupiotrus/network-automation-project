@@ -1,0 +1,9 @@
+---
+# Pelna konfiguracja dostepu przez RADIUS na portach urzadzen koncowych:
+# AAA + serwer RADIUS oraz 802.1X (nazwa uzytkownika + haslo, bez MAB).
+- name: Pelna konfiguracja dostepu przez RADIUS na Access Layer Switches
+  hosts: access_layer_switches
+  gather_facts: false
+  roles:
+    - role: config_radius_client_access_layer_switches
+    - role: config_dot1x_access_layer_switches

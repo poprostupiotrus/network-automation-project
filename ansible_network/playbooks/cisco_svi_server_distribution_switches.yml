@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja sieci Cisco (SVI) - Server Distribution Switches
+  hosts: server_distribution_switches
+  gather_facts: false
+  roles:
+    - role: config_svi_server_distribution_switches

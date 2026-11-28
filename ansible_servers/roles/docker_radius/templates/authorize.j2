@@ -1,0 +1,16 @@
+# Uzytkownicy RADIUS
+# Zarzadzane przez Ansible (kontener Docker)
+#
+# Atrybuty Tunnel-* powoduja dynamiczne przypisanie VLAN-u na porcie switcha.
+
+{{ radius_admin_username }} Cleartext-Password := "{{ radius_admin_password }}"
+    Service-Type = Framed-User,
+    Tunnel-Type = VLAN,
+    Tunnel-Medium-Type = IEEE-802,
+    Tunnel-Private-Group-ID = "{{ radius_admin_vlan }}"
+
+{{ radius_user_username }} Cleartext-Password := "{{ radius_user_password }}"
+    Service-Type = Framed-User,
+    Tunnel-Type = VLAN,
+    Tunnel-Medium-Type = IEEE-802,
+    Tunnel-Private-Group-ID = "{{ radius_user_vlan }}"

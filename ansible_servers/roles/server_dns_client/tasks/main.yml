@@ -1,0 +1,21 @@
+---
+- name: Usuniecie starego drop-in systemd-resolved (jesli byl)
+  ansible.builtin.file:
+    path: /etc/systemd/resolved.conf.d/ansible-dns.conf
+    state: absent
+
+- name: Konfiguracja /etc/resolv.conf
+  ansible.builtin.template:
+    src: resolv.conf.j2
+    dest: "{{ server_dns_resolv_conf }}"
+    owner: root
+    group: root
+    mode: '0644'
+    follow: false
+
+- name: Podsumowanie konfiguracji DNS clienta
+  ansible.builtin.debug:
+    msg: >-
+      DNS w {{ server_dns_resolv_conf }}:
+      {{ ([server_dns_server_ip] + server_dns_fallback_ips) | join(', ') }},
+      domena {{ server_dns_domain }}

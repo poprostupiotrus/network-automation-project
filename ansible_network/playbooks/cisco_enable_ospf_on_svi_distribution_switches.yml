@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja OSPF na switchach Distribution Layer
+  hosts: distribution_layer_switches
+  gather_facts: false
+  roles:
+    - role: enable_ospf_on_svi_distribution_switches

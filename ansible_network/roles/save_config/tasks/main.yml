@@ -1,0 +1,5 @@
+---
+- name: Zapisywanie konfiguracji w pamieci NVRAM
+  cisco.ios.ios_command:
+    commands:
+      - write memory

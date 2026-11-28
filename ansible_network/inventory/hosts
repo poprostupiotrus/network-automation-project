@@ -1,0 +1,36 @@
+[server_access_layer_switches]
+hq-sw-acc-srv-01 ansible_host=192.168.16.2
+[access_layer_switches]
+hq-sw-acc-01 ansible_host=192.168.17.2
+hq-sw-acc-02 ansible_host=192.168.17.3
+hq-sw-acc-03 ansible_host=192.168.18.2
+hq-sw-acc-04 ansible_host=192.168.18.3
+hq-sw-acc-05 ansible_host=192.168.19.2
+hq-sw-acc-06 ansible_host=192.168.19.3
+[distribution_layer_switches]
+hq-dist-01 ansible_host=10.2.1.1
+hq-dist-02 ansible_host=10.2.1.2
+hq-dist-03 ansible_host=10.2.1.3
+hq-dist-04 ansible_host=10.2.1.4
+[server_distribution_switches]
+hq-dist-01
+[user_distribution_switches]
+hq-dist-02
+hq-dist-03
+hq-dist-04
+[user_distribution_switches]
+hq-dist-02
+hq-dist-03
+hq-dist-04
+[core_layer_switches]
+hq-core-01 ansible_host=10.1.1.1
+hq-core-02 ansible_host=10.1.1.2
+[edge_routers]
+hq-edge-01 ansible_host=10.0.0.1
+[switches:children]
+server_access_layer_switches
+access_layer_switches
+distribution_layer_switches
+core_layer_switches
+[routers:children]
+edge_routers

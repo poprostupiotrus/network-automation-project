@@ -1,0 +1,68 @@
+---
+- name: Informacje o uslugach systemowych
+  ansible.builtin.service_facts:
+
+- name: Zatrzymanie natywnego freeradius (zwolnienie portow 1812/1813)
+  ansible.builtin.systemd:
+    name: freeradius
+    state: stopped
+    enabled: false
+  when:
+    - docker_radius_stop_native | bool
+    - "'freeradius.service' in ansible_facts.services"
+
+- name: Katalogi konfiguracji i logow RADIUS
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  loop:
+    - "{{ docker_radius_config_dir }}"
+    - "{{ docker_radius_logs_dir }}"
+
+- name: Konfiguracja klientow RADIUS
+  ansible.builtin.template:
+    src: clients.conf.j2
+    dest: "{{ docker_radius_config_dir }}/clients.conf"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka RADIUS
+
+- name: Konfiguracja uzytkownikow RADIUS (admin, user)
+  ansible.builtin.template:
+    src: authorize.j2
+    dest: "{{ docker_radius_config_dir }}/authorize"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka RADIUS
+
+- name: Konfiguracja EAP (PEAP/MSCHAPv2, use_tunneled_reply)
+  ansible.builtin.copy:
+    src: eap
+    dest: "{{ docker_radius_config_dir }}/eap"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka RADIUS
+
+- name: Plik docker-compose dla RADIUS
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ docker_radius_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart stacka RADIUS
+
+- name: Uruchomienie kontenera FreeRADIUS
+  community.docker.docker_compose_v2:
+    project_src: "{{ docker_radius_dir }}"
+    files:
+      - docker-compose.yml
+    state: present
+    pull: missing
+    recreate: auto

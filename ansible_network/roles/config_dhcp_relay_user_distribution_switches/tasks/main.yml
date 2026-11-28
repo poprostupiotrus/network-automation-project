@@ -1,0 +1,8 @@
+---
+- name: Konfiguracja ip helper-address na interfejsach SVI dla DHCP Relay
+  cisco.ios.ios_config:
+    parents: "interface {{ item }}"
+    lines:
+      - "ip helper-address {{ dhcp_relay_server }}"
+  loop: "{{ dhcp_relay_svi_interfaces[inventory_hostname] }}"
+  when: inventory_hostname in dhcp_relay_svi_interfaces

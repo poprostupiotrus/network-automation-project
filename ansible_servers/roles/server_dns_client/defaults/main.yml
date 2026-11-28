@@ -1,0 +1,13 @@
+---
+# Ustawienia DNS clienta na serwerach
+server_dns_domain: company.local
+
+# Wlasny serwer DNS (CoreDNS na srv-02)
+server_dns_server_ip: 192.168.20.3
+
+# Zapasowe serwery DNS
+server_dns_fallback_ips:
+  - 8.8.8.8
+  - 8.8.4.4
+
+server_dns_resolv_conf: /etc/resolv.conf

@@ -1,0 +1,6 @@
+---
+- name: DHCP (Kea) w Dockerze
+  hosts: dhcp_servers
+  become: true
+  roles:
+    - role: docker_dhcp

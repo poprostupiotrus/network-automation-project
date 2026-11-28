@@ -1,0 +1,26 @@
+# Konfiguracja klientow RADIUS
+# Zarzadzane przez Ansible (kontener Docker)
+
+client localhost {
+    ipaddr = 127.0.0.1
+    secret = {{ radius_local_secret }}
+    shortname = localhost
+    nas_type = other
+}
+
+client localhost_ipv6 {
+    ipv6addr = ::1
+    secret = {{ radius_local_secret }}
+    shortname = localhost_ipv6
+    nas_type = other
+}
+
+{% for client in radius_clients %}
+client {{ client.name }} {
+    ipaddr = {{ client.ipaddr }}
+    secret = {{ radius_client_secret }}
+    shortname = {{ client.name }}
+    nas_type = other
+    require_message_authenticator = no
+}
+{% endfor %}

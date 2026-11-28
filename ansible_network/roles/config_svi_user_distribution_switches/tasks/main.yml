@@ -1,0 +1,19 @@
+---
+- name: Konfiguracja interfejsow SVI z adresami IP
+  cisco.ios.ios_l3_interfaces:
+    state: merged
+    config:
+      - name: "{{ item.name }}"
+        ipv4:
+          - address: "{{ item.ip }}/{{ item.mask }}"
+  loop: "{{ svi_interfaces[inventory_hostname] }}"
+  when: inventory_hostname in svi_interfaces
+
+- name: Wlaczenie interfejsow SVI
+  cisco.ios.ios_interfaces:
+    state: merged
+    config:
+      - name: "{{ item.name }}"
+        enabled: true
+  loop: "{{ svi_interfaces[inventory_hostname] }}"
+  when: inventory_hostname in svi_interfaces

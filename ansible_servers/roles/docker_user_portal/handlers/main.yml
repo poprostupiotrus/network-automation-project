@@ -1,0 +1,7 @@
+---
+- name: Restart stacka USER PORTAL
+  community.docker.docker_compose_v2:
+    project_src: "{{ docker_user_portal_dir }}"
+    files:
+      - docker-compose.yml
+    state: restarted

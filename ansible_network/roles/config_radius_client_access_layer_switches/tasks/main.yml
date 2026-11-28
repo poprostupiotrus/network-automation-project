@@ -1,0 +1,23 @@
+---
+# Przed wlaczeniem AAA konto Ansible musi miec privilege 15. Inaczej po
+# aaa new-model logowanie konczy sie w trybie user EXEC (">") zamiast "#".
+- name: Konfiguracja AAA
+  cisco.ios.ios_config:
+    lines:
+      - "aaa new-model"
+      - "aaa authentication login default local"
+      - "aaa authentication dot1x default group radius"
+      - "aaa authorization network default group radius"
+      - "aaa accounting dot1x default start-stop group radius"
+
+- name: Konfiguracja serwera RADIUS
+  cisco.ios.ios_config:
+    lines:
+      - "radius-server host {{ radius_server_ip }} auth-port {{ radius_auth_port }} acct-port {{ radius_acct_port }} key {{ radius_server_key }}"
+      - "ip radius source-interface {{ radius_source_interface }}"
+
+- name: Podsumowanie konfiguracji klienta RADIUS
+  ansible.builtin.debug:
+    msg: >-
+      RADIUS {{ radius_server_ip }}:{{ radius_auth_port }}/{{ radius_acct_port }},
+      source-interface {{ radius_source_interface }}

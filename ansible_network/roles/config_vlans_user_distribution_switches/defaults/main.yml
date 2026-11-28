@@ -1,0 +1,10 @@
+---
+users_vlan_id: 10
+guest_vlan_id: 20
+it_admin_vlan_id: 30
+mgmt_vlan_id: 99
+native_vlan_id: 999
+
+sw_trunk_ports:
+  - Ethernet0/1
+  - Ethernet0/2

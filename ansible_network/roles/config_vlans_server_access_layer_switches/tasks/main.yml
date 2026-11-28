@@ -1,0 +1,33 @@
+---
+- name: Utworzenie lub aktualizacja VLAN'ow
+  cisco.ios.ios_vlans:
+    state: merged
+    config:
+      - vlan_id: "{{ prod_servers_vlan_id }}"
+        name: PROD_SERVERS
+      - vlan_id: "{{ mgmt_vlan_id }}"
+        name: MGMT
+      - vlan_id: "{{ native_vlan_id }}"
+        name: NATIVE
+
+- name: Konfiguracja trybu Trunk dla Ethernet0/0
+  cisco.ios.ios_l2_interfaces:
+    state: merged
+    config:
+      - name: "{{ item }}"
+        mode: trunk
+        trunk:
+          encapsulation: dot1q
+          native_vlan: "{{ native_vlan_id }}"
+          allowed_vlans: "{{ prod_servers_vlan_id }},{{ mgmt_vlan_id }},{{ native_vlan_id }}"
+  loop: "{{ sw_trunk_ports }}"
+
+- name: Konfiguracja VLAN-ow dla portow Access (VLAN PROD_SERVERS)
+  cisco.ios.ios_l2_interfaces:
+    state: merged
+    config:
+      - name: "{{ item }}"
+        mode: access
+        access:
+          vlan: "{{ prod_servers_vlan_id }}"
+  loop: "{{ sw_ports_prod_servers }}"

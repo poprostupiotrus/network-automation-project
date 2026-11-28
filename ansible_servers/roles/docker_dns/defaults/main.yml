@@ -1,0 +1,63 @@
+---
+# Obraz CoreDNS z Docker Hub (pin do konkretnej wersji)
+docker_dns_image: "coredns/coredns:1.15.0"
+
+# Katalogi na hoście (bind-mount do kontenera)
+docker_dns_dir: /opt/lab/dns
+docker_dns_config_dir: "{{ docker_dns_dir }}/config"
+
+# Adres, na ktorym CoreDNS nasluchuje (IP srv-02 z inventory)
+dns_listen_address: "{{ ansible_host }}"
+
+# Lokalna domena firmowa
+dns_domain: company.local
+
+#serwery DNS, do ktorych przekierowywane sa zapytania spoza domeny lokalnej
+dns_forwarders:
+  - 8.8.8.8
+  - 8.8.4.4
+
+# Zatrzymanie natywnego dnsmasq, jesli jest obecny (zwolnienie portu 53)
+docker_dns_stop_native: true
+
+# Rekordy A obslugiwane lokalnie przez CoreDNS
+dns_records:
+  - name: srv-01.company.local
+    ip: 192.168.20.2
+    aliases:
+      - dhcp.company.local
+      - ntp.company.local
+  - name: srv-02.company.local
+    ip: 192.168.20.3
+    aliases:
+      - dns.company.local
+      - radius.company.local
+      - portal.company.local
+  - name: hq-dist-01.company.local
+    ip: 192.168.16.1
+  - name: hq-dist-02.company.local
+    ip: 192.168.17.1
+  - name: hq-dist-03.company.local
+    ip: 192.168.18.1
+  - name: hq-dist-04.company.local
+    ip: 192.168.19.1
+  - name: hq-sw-acc-srv-01.company.local
+    ip: 192.168.16.2
+  - name: hq-sw-acc-01.company.local
+    ip: 192.168.17.2
+  - name: hq-sw-acc-02.company.local
+    ip: 192.168.17.3
+  - name: hq-sw-acc-03.company.local
+    ip: 192.168.18.2
+  - name: hq-sw-acc-04.company.local
+    ip: 192.168.18.3
+  - name: hq-sw-acc-05.company.local
+    ip: 192.168.19.2
+  - name: hq-sw-acc-06.company.local
+    ip: 192.168.19.3
+  - name: hq-core-01.company.local
+    ip: 10.1.1.1
+  - name: hq-core-02.company.local
+    ip: 10.1.1.2
+  - name: hq-edge-01.company.local
+    ip: 10.0.0.1

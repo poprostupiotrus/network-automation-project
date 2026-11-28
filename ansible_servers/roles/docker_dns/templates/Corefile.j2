@@ -1,0 +1,21 @@
+.:53 {
+    # Nasluchuj tylko na IP srv-02, zeby nie kolidowac z systemd-resolved (127.0.0.53:53)
+    bind {{ dns_listen_address }}
+
+    errors
+    log
+
+    # Rekordy lokalne domeny {{ dns_domain }}.
+    # Zapytania o nazwy z tej domeny, ktorych nie ma w pliku, sa przekazywane dalej.
+    hosts /etc/coredns/company.local.hosts {{ dns_domain }} {
+        fallthrough
+    }
+
+    # Forwarder do zewnetrznych serwerow DNS
+    forward . {% for forwarder in dns_forwarders %}{{ forwarder }}{% if not loop.last %} {% endif %}{% endfor %} {
+        policy sequential
+        health_check 10s
+    }
+
+    cache 30
+}

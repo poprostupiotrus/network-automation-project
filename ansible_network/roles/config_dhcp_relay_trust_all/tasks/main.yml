@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja ip dhcp relay information trust-all na User Distribution Switches
+  cisco.ios.ios_config:
+    lines:
+      - "ip dhcp relay information trust-all"
+  when: inventory_hostname in groups['user_distribution_switches']

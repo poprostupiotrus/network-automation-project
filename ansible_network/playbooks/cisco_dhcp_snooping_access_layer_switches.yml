@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja DHCP Snooping na Access Layer Switches
+  hosts: access_layer_switches
+  gather_facts: false
+  roles:
+    - role: config_dhcp_snooping_access_layer_switches

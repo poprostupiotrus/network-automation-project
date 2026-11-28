@@ -1,0 +1,6 @@
+---
+- name: DNS (CoreDNS) dla domeny company.local
+  hosts: dns_servers
+  become: true
+  roles:
+    - role: docker_dns

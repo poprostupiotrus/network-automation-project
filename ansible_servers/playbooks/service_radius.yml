@@ -1,0 +1,6 @@
+---
+- name: RADIUS (FreeRADIUS) w Dockerze
+  hosts: radius_servers
+  become: true
+  roles:
+    - role: docker_radius

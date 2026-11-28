@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja sieci Cisco (VLANs) - Server Access Layer Switches
+  hosts: server_access_layer_switches
+  gather_facts: false
+  roles:
+    - role: config_vlans_server_access_layer_switches

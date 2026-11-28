@@ -1,0 +1,15 @@
+---
+- name: Konfiguracja errdisable recovery dla BPDU Guard
+  cisco.ios.ios_config:
+    lines:
+      - "errdisable recovery cause bpduguard"
+      - "errdisable recovery interval 60"
+
+- name: Konfiguracja portów access z portfast, bpduguard
+  cisco.ios.ios_config:
+    parents: "interface {{ item }}"
+    lines:
+      - "spanning-tree portfast"
+      - "spanning-tree bpduguard enable"
+  loop: "{{ access_ports_by_host[inventory_hostname] }}"
+  when: inventory_hostname in access_ports_by_host

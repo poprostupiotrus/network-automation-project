@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja DNS client na serwerach
+  hosts: docker_hosts
+  become: true
+  roles:
+    - role: server_dns_client

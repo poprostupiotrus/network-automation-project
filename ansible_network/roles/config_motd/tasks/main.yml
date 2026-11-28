@@ -1,0 +1,6 @@
+---
+- name: Konfiguracja baneru MOTD na urzadzeniu Cisco
+  cisco.ios.ios_banner:
+    banner: motd
+    text: "{{ motd_banner_text }}"
+    state: present
