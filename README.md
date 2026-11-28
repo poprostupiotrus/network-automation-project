@@ -27,58 +27,6 @@ Celem labu jest pokazanie:
 ## Topologia
 
 > **Miejsce na screen topologii:** wklej plik do `assets/topologia.png`, a poniższe osadzenie zacznie działać.
->
-> ![Topologia sieci — do wklejenia](assets/topologia.png)
-
-```mermaid
-flowchart TD
-    EDGE["hq-edge-01<br/>10.0.0.1"]
-
-    subgraph CORE[Core]
-      CORE1["hq-core-01<br/>10.1.1.1"]
-      CORE2["hq-core-02<br/>10.1.1.2"]
-    end
-
-    subgraph DIST[Distribution]
-      D01["hq-dist-01<br/>10.2.1.1<br/>VLAN 40 / 99"]
-      D02["hq-dist-02<br/>10.2.1.2<br/>VLAN 10 / 20 / 30 / 99"]
-      D03["hq-dist-03<br/>10.2.1.3<br/>VLAN 10 / 20 / 30 / 99"]
-      D04["hq-dist-04<br/>10.2.1.4<br/>VLAN 10 / 20 / 30 / 99"]
-    end
-
-    subgraph ACCESS[Access]
-      A01[hq-sw-acc-01]
-      A02[hq-sw-acc-02]
-      A03[hq-sw-acc-03]
-      A04[hq-sw-acc-04]
-      A05[hq-sw-acc-05]
-      A06[hq-sw-acc-06]
-      ASRV[hq-sw-acc-srv-01]
-    end
-
-    subgraph SERVERS[Serwery]
-      SRV01["srv-01<br/>192.168.20.2<br/>DHCP / NTP / syslog"]
-      SRV02["srv-02<br/>192.168.20.3<br/>DNS / RADIUS / portal :80"]
-    end
-
-    EDGE --- CORE1
-    EDGE --- CORE2
-    CORE1 --- D01
-    CORE1 --- D02
-    CORE2 --- D03
-    CORE2 --- D04
-    D02 --- A01
-    D02 --- A02
-    D03 --- A03
-    D03 --- A04
-    D04 --- A05
-    D04 --- A06
-    D01 --- ASRV
-    ASRV --- SRV01
-    ASRV --- SRV02
-```
-
----
 
 ## Adresacja IP
 
