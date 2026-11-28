@@ -26,7 +26,7 @@ Celem labu jest pokazanie:
 
 ## Topologia
 
-> **Miejsce na screen topologii:** wklej plik do `assets/topologia.png`, a poniższe osadzenie zacznie działać.
+> ![Topologia sieci](assets/topologia.png)
 
 ## Adresacja IP
 
