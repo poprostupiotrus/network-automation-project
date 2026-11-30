@@ -17,10 +17,9 @@ Celem labu jest pokazanie:
 | Warstwa | Technologia / narzędzie |
 |---|---|
 | Automatyzacja | Ansible, Ansible Vault |
-| Sieć | Cisco IOS, `cisco.ios` collection, OSPF, 802.1X, RADIUS, ACL |
+| Sieć | Cisco, OSPF, 802.1X, RADIUS, ACL, VLAN, Inter VLAN routing, NAT, STP |
 | Serwery | Ubuntu Server, Docker Engine, Docker Compose v2 |
 | Usługi | FreeRADIUS, CoreDNS, Kea DHCP, Chrony, rsyslog, nginx |
-| Dokumentacja | Markdown, Mermaid |
 
 ---
 
@@ -77,6 +76,7 @@ Celem labu jest pokazanie:
 
 ### Sieć — `ansible_network`
 
+- konfiguracja MOTD,
 - VLAN-y na switchach access i distribution,
 - SVI oraz OSPF area `0`,
 - DHCP relay z SVI użytkowniczych na `192.168.20.2`,
@@ -118,7 +118,7 @@ Ansible przejął zarządzanie dopiero po wstępnym bootstrapie. Ręcznie ustawi
 - `enable secret` oraz SSH,
 - minimalne uplink/trunki potrzebne do tego, żeby Ansible w ogóle miał łączność.
 
-Ansible **nie tworzy kont `username`** — musiały istnieć wcześniej.
+Ansible **nie tworzy kont `username`** — konta zostały skonfigurowane wcześniej.
 
 ---
 
